@@ -1,0 +1,13 @@
+---
+description: Enforce Supabase bootstrap flow and ProviderScope usage
+globs:
+  - lib/main.dart
+  - lib/src/core/bootstrap/**
+alwaysApply: true
+---
+# App Bootstrap Rules
+
+1. `lib/main.dart` must call `bootstrap()` from `lib/src/core/bootstrap/bootstrap.dart` before running the app.
+2. Wrap the root widget in `ProviderScope` to enable Riverpod throughout the app.
+3. Supabase initialization is only allowed inside `bootstrap()` (or modules invoked by it). Do not call `Supabase.initialize` anywhere else.
+4. On bootstrap failure, surface a clear error (e.g., `BootstrapException`) and avoid running the app with missing environment configuration.

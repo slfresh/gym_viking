@@ -1,0 +1,17 @@
+---
+description: Document environment variable requirements and .env conventions
+globs:
+  - .env*
+  - lib/src/core/bootstrap/**
+alwaysApply: true
+---
+# Environment Configuration Rules
+
+1. Include a committed `.env.example` file in the repository root containing all required keys with placeholder values. At minimum:
+   ```
+   SUPABASE_URL=your-supabase-url
+   SUPABASE_ANON_KEY=your-anon-key
+   ```
+2. Never commit real secrets. Only `.env.example` is tracked; `.env`, `.env.local`, etc., must remain gitignored.
+3. `bootstrap()` must read Supabase credentials from environment variables via `flutter_dotenv` (or platform secure storage when available).
+4. If new configuration values are introduced, update `.env.example`, relevant documentation, and this rule file to keep them in sync.

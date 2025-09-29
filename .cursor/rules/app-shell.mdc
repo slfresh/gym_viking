@@ -1,0 +1,13 @@
+---
+description: Define GymViking app shell and feature entrypoint conventions
+globs:
+  - lib/main.dart
+  - lib/src/features/**
+alwaysApply: true
+---
+# App Shell Rules
+
+1. The root widget should live under `lib/src/features/app/` (e.g., `app/presentation/gym_viking_app.dart`) and expose the overall MaterialApp configuration.
+2. `lib/main.dart` should only coordinate bootstrap, ProviderScope, and the root app widget. Avoid UI or business logic there.
+3. Feature modules (auth, progress, social, workouts) must own their presentation/application/domain/data layers. Shared navigation scaffolding belongs in the app feature.
+4. Replace the default Flutter counter screen with GymViking-specific entry points or feature placeholders to keep the codebase aligned with documentation.

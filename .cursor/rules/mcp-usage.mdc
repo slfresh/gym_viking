@@ -1,0 +1,41 @@
+---
+description: MCP server usage guidelines for GymViking
+globs:
+  - **/*.md
+  - .cursor/**
+alwaysApply: false
+---
+# MCP Usage Guidelines
+
+## Firecrawl (Research)
+
+1. Use Firecrawl for deep content capture (docs, competitor pages). Prefer targeted URLs over broad domains to conserve credits.
+2. Store raw output under `docs/research/` with a timestamp header (`*Scraped via Firecrawl on YYYY-MM-DD*`).
+3. Summarize key takeaways above the raw markdown and cite the source URL in the file.
+4. Before scraping, ensure the content is public and permitted for reuse.
+
+## Brave (Search)
+
+1. Use Brave MCP for quick discovery—surface article links, tutorials, or discussions.
+2. When results look promising, follow up with Firecrawl to archive full content.
+3. Capture actionable insights in `docs/research/` or feature specs with source URLs.
+
+## Supabase MCP
+
+1. Operate in read-only mode unless a maintainer explicitly authorizes write access.
+2. Scope credentials to development projects; never connect production databases.
+3. Review each SQL command before approving tool calls to avoid destructive queries.
+4. When generating schema changes, document them in `docs/` and ensure `.env.example` stays in sync.
+
+## GitHub MCP
+
+1. Limit interactions to the team’s repository (e.g., `slfresh/gymviking`).
+2. Confirm before creating issues, PRs, or comments; summarize intent inside the tool call if prompted.
+3. Keep a human review loop—do not merge or close without team approval.
+4. Reference GitHub issue numbers in commits and project notes for traceability.
+
+## General Practices
+
+- Keep API keys and tokens out of the repo; manage them via environment variables or secret managers.
+- Restart MCP servers after modifying `.cursor/mcp.json` to apply configuration changes.
+- Document new MCP workflows or best practices in this file so contributors stay aligned.

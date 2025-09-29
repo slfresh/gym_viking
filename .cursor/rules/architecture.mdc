@@ -1,0 +1,29 @@
+---
+description: Project Architecture Rules
+globs:
+  - lib/src/**
+  - test/**
+alwaysApply: true
+---
+# Feature Architecture
+
+1. Follow a strict feature-first structure under `lib/src/features/`.
+   - Each feature owns `presentation/`, `application/`, `domain/`, and `data/` subdirectories.
+   - Use snake_case file names that mirror their primary class or purpose (`workout_plan_view_model.dart`).
+2. Keep dependencies flowing inward: `presentation → application → domain → data`.
+   - Higher layers must not reference lower-level implementations directly or skip layers.
+   - Reserve cross-feature helpers for `lib/src/core/` (configuration, theme, dependency injection) or `lib/src/common_widgets/` (UI atoms).
+3. Remove unused scaffolding promptly. Empty feature directories should exist only while active work is happening.
+
+# Layer Responsibilities
+
+- `presentation/` – Flutter widgets, screens, and UI-only logic. Keep widgets as dumb as possible.
+- `application/` – State management (Riverpod notifiers, controllers) orchestrating domain use cases.
+- `domain/` – Pure Dart entities, value objects, repository interfaces, and business rules.
+- `data/` – Supabase/API integrations, DTOs, and repository implementations. Only this layer talks to Supabase directly via core abstractions.
+
+# Testing Expectations
+
+1. Mirror the feature/layer structure under `test/features/<feature>/<layer>/`.
+2. Ship every new UI component or screen with a widget (or golden) test under `test/features/<feature>/presentation/`.
+3. Cover non-UI logic with unit tests in the matching feature layer directory to maintain aligned coverage.

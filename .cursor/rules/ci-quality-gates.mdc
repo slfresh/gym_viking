@@ -1,0 +1,13 @@
+---
+description: Document required CI checks and local quality gates
+globs:
+  - .github/workflows/**
+  - **/*.dart
+alwaysApply: false
+---
+# CI & Quality Gates
+
+1. All pull requests must pass automated checks for `flutter format`, `flutter analyze`, and `flutter test`.
+2. GitHub Actions workflows under `.github/workflows/` should enforce the same commands developers run locally.
+3. When adding new tooling (e.g., coverage, widgetbook builds), update workflows and this rule so contributors know the expectations.
+4. Do not merge changes that ignore or skip required checks without explicit maintainer approval.

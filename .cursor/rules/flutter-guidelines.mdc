@@ -1,0 +1,38 @@
+---
+description: Flutter development conventions for GymViking
+globs:
+  - lib/**
+  - test/**
+alwaysApply: false
+---
+# Flutter Guidelines
+
+## Widget Composition
+
+1. Keep widgets small and focused. Prefer extracting UI into `StatelessWidget`s.
+2. Use `const` constructors wherever possible to aid rebuild performance.
+3. Avoid heavy logic or state mutations inside widgets; delegate to Riverpod providers in the application layer.
+4. Limit direct `setState` usage to leaf widgets. Promote shared state into `StateNotifier`/`AsyncNotifier` implementations.
+
+## State Management
+
+1. Riverpod is the default dependency injection and state solution. Expose providers from the `application/` layer of each feature.
+2. Model asynchronous work with `AsyncValue`-friendly providers instead of manual `FutureBuilder`/`StreamBuilder` unless the widget requires custom behavior.
+3. Keep provider scopes organized: feature-level providers belong near the feature entry points; app-wide providers live under `lib/src/core/di/`.
+
+## Navigation & Routing
+
+1. Centralize routing under the app feature (`lib/src/features/app/`). Avoid ad-hoc `Navigator.of(context)` calls scattered across features.
+2. When using GoRouter or similar, configure routes in the app feature and inject feature screens via providers.
+
+## Theming & Layout
+
+1. Define colors, typography, and component themes in `lib/src/core/theme/`. Do not hardcode theme values inside widgets.
+2. Ensure layouts are responsive. Use `LayoutBuilder`, `MediaQuery`, and shared spacing constants instead of fixed pixel values.
+3. Store shared assets (icons, illustrations) under `assets/` or feature-specific directories, and register them in `pubspec.yaml`.
+
+## Testing
+
+1. Every new screen or complex widget requires a widget test under the corresponding feature’s `presentation/` test directory.
+2. Add golden tests for critical visuals to prevent regressions in styling and layout.
+3. Cover providers and controllers with unit tests to validate state transitions and error handling.
