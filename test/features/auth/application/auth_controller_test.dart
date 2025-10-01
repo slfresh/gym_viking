@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymviking/src/features/auth/application/auth_controller.dart';
 import 'package:gymviking/src/features/auth/application/providers.dart';
+import 'package:gymviking/src/core/di/providers.dart';
 import 'package:gymviking/src/features/auth/domain/auth_repository.dart';
 import 'package:gymviking/src/features/auth/domain/auth_user.dart';
 import 'package:mocktail/mocktail.dart';
@@ -20,7 +21,7 @@ void main() {
     registerFallbackValue(Uri.parse('redirect://callback'));
   });
 
-  ProviderContainer _createContainer({
+  ProviderContainer createContainer({
     required _MockAuthRepository repository,
     required _MockAppLinks appLinks,
   }) {
@@ -46,7 +47,7 @@ void main() {
       when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
       when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
 
-      final container = _createContainer(
+      final container = createContainer(
         repository: repository,
         appLinks: appLinks,
       );
@@ -96,7 +97,7 @@ void main() {
       when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
       when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
 
-      final container = _createContainer(
+      final container = createContainer(
         repository: repository,
         appLinks: appLinks,
       );
@@ -133,7 +134,7 @@ void main() {
     when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
     when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
 
-    final container = _createContainer(
+    final container = createContainer(
       repository: repository,
       appLinks: appLinks,
     );
@@ -166,7 +167,7 @@ void main() {
     when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
     when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
 
-    final container = _createContainer(
+    final container = createContainer(
       repository: repository,
       appLinks: appLinks,
     );
@@ -205,7 +206,7 @@ void main() {
       when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
       when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
 
-      final container = _createContainer(
+      final container = createContainer(
         repository: repository,
         appLinks: appLinks,
       );
@@ -242,7 +243,7 @@ void main() {
     when(appLinks.getInitialAppLink).thenAnswer((_) async => initialUri);
     when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
 
-    final container = _createContainer(
+    final container = createContainer(
       repository: repository,
       appLinks: appLinks,
     );
@@ -262,4 +263,77 @@ void main() {
 
     verify(() => repository.handleDeepLink(incomingUri)).called(1);
   });
+
+  test('signInWithGoogle returns true on success', () async {
+    final repository = _MockAuthRepository();
+    final appLinks = _MockAppLinks();
+    final authChanges = StreamController<AuthUser?>();
+    final linkChanges = StreamController<Uri>();
+
+    when(repository.getCurrentUser).thenAnswer((_) async => null);
+    when(repository.watchAuthState).thenAnswer((_) => authChanges.stream);
+    when(repository.signInWithGoogle).thenAnswer((_) async {});
+    when(() => repository.handleDeepLink(any())).thenAnswer((_) async {});
+    when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
+    when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
+
+    final container = createContainer(
+      repository: repository,
+      appLinks: appLinks,
+    );
+
+    addTearDown(() async {
+      await authChanges.close();
+      await linkChanges.close();
+      container.dispose();
+    });
+
+    await container.read(authControllerProvider.future);
+    final notifier = container.read(authControllerProvider.notifier);
+
+    final result = await notifier.signInWithGoogle();
+
+    expect(result, isTrue);
+    verify(repository.signInWithGoogle).called(1);
+    expect(
+      container.read(authControllerProvider),
+      const AsyncData<AuthUser?>(null),
+    );
+  });
+
+  test(
+    'signInWithGoogle returns false on failure and sets error state',
+    () async {
+      final repository = _MockAuthRepository();
+      final appLinks = _MockAppLinks();
+      final authChanges = StreamController<AuthUser?>();
+      final linkChanges = StreamController<Uri>();
+
+      when(repository.getCurrentUser).thenAnswer((_) async => null);
+      when(repository.watchAuthState).thenAnswer((_) => authChanges.stream);
+      when(repository.signInWithGoogle).thenThrow(Exception('oauth failed'));
+      when(() => repository.handleDeepLink(any())).thenAnswer((_) async {});
+      when(appLinks.getInitialAppLink).thenAnswer((_) async => null);
+      when(() => appLinks.uriLinkStream).thenAnswer((_) => linkChanges.stream);
+
+      final container = createContainer(
+        repository: repository,
+        appLinks: appLinks,
+      );
+
+      addTearDown(() async {
+        await authChanges.close();
+        await linkChanges.close();
+        container.dispose();
+      });
+
+      await container.read(authControllerProvider.future);
+      final notifier = container.read(authControllerProvider.notifier);
+
+      final result = await notifier.signInWithGoogle();
+
+      expect(result, isFalse);
+      expect(container.read(authControllerProvider).hasError, isTrue);
+    },
+  );
 }

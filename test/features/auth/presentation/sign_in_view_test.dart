@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymviking/src/features/auth/application/auth_controller.dart';
 import 'package:gymviking/src/features/auth/application/providers.dart';
+import 'package:gymviking/src/core/di/providers.dart';
 import 'package:gymviking/src/features/auth/domain/auth_repository.dart';
 import 'package:gymviking/src/features/auth/domain/auth_user.dart';
 import 'package:gymviking/src/features/auth/presentation/sign_in_view.dart';

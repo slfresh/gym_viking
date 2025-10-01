@@ -3,6 +3,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymviking/src/features/auth/application/providers.dart';
+import 'package:gymviking/src/core/di/providers.dart';
 import 'package:gymviking/src/features/auth/data/supabase_auth_repository.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
