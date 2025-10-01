@@ -2,7 +2,7 @@
 
 GymViking is a Flutter-based mobile application scaffolded for a fitness coaching platform that combines Supabase-backed authentication, progress tracking, social engagement, and workout programming. The repository includes multi-platform Flutter targets (Android, iOS, Web, macOS, Windows, Linux) and an opinionated architecture aligned with feature-driven development and Riverpod state management.
 
-The codebase currently ships with a starter counter app in `lib/main.dart`, and empty feature layer directories ready for implementation. This README documents the conventions, workflows, and rules to follow when fleshing out the remaining functionality.
+The app shell uses an `AuthGate` with a placeholder Home/Profile experience. Feature layer directories are scaffolded and ready for implementation. This README documents the conventions, workflows, and rules to follow when fleshing out the remaining functionality.
 
 ## Table of Contents
 
@@ -27,7 +27,7 @@ The codebase currently ships with a starter counter app in `lib/main.dart`, and 
 - **State Management:** Riverpod is the preferred solution for dependency injection and app state orchestration.
 - **Backend:** Supabase handles authentication, database, and real-time functionality.
 - **Build Tools:** Uses Flutter 3.24+ (SDK constraint `^3.9.2`) with Gradle/Kotlin for Android and Xcode for iOS/macOS builds.
-- **Deep Linking:** Supabase magic links return to the app via the custom scheme `io.supabase.flutterquickstart://login-callback/`. Android/iOS manifests are configured for this scheme and must stay in sync with `SUPABASE_REDIRECT_URL`.
+- **Deep Linking:** Supabase magic links return to the app via the custom scheme `io.supabase.gymviking://login-callback/`. Android/iOS manifests are configured for this scheme and must stay in sync with `SUPABASE_REDIRECT_URL`.
 
 ## Architecture
 
@@ -47,9 +47,25 @@ GymViking adheres to a feature-first clean architecture. Key rules (summarized f
 
 - **Supabase Credentials:** Create a Supabase project and obtain the project URL and anon/public key.
 - **Secret Storage:** Use `.env` with `flutter_dotenv` (or platform keychains) to load secrets at runtime. Never commit secrets.
-- **Configuration Flow:** Initialize Supabase in `lib/main.dart` (or a dedicated bootstrap layer) after loading environment variables.
-- **Magic Link Redirect:** Set `SUPABASE_REDIRECT_URL` in `.env` to match the registered scheme (default `io.supabase.flutterquickstart://login-callback/`). Update Supabase dashboard redirect URLs accordingly.
+- **Configuration Flow:** Supabase is initialized inside `bootstrap()` (see `lib/src/core/bootstrap/bootstrap.dart`) after loading environment variables.
+- **Magic Link Redirect:** Set `SUPABASE_REDIRECT_URL` in `.env` to match the registered scheme (default `io.supabase.gymviking://login-callback/`). Update Supabase dashboard redirect URLs accordingly.
 - **Redirect URIs:** Enable email magic link auth in Supabase and configure redirect URI `io.supabase.flutterquickstart://login-callback/` (update as branding finalizes).
+
+Create a `.env` file by copying the example and filling values:
+
+```
+cp .env.example .env
+```
+
+`.env.example` (committed) contains the required keys:
+
+```
+SUPABASE_URL=your-supabase-url
+SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_REDIRECT_URL=io.supabase.gymviking://login-callback/
+```
+
+Ensure `.env` and other real secret files remain gitignored.
 
 ## Local Development
 

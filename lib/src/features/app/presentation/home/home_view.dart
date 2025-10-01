@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gymviking/src/features/auth/application/auth_controller.dart';
+import 'package:gymviking/src/features/profile/presentation/profile_view.dart';
 
 /// Temporary placeholder home screen until feature modules are implemented.
 class GymVikingHomeView extends ConsumerWidget {
@@ -12,12 +13,26 @@ class GymVikingHomeView extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('GymViking'),
         actions: [
-          TextButton.icon(
-            onPressed: () async {
-              await ref.read(authControllerProvider.notifier).signOut();
+          IconButton(
+            icon: const Icon(Icons.person),
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const ProfileView()));
             },
+          ),
+          IconButton(
             icon: const Icon(Icons.logout),
-            label: const Text('Sign out'),
+            onPressed: () async {
+              final success = await ref
+                  .read(authControllerProvider.notifier)
+                  .signOut();
+              if (!success && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Failed to log out.')),
+                );
+              }
+            },
           ),
         ],
       ),

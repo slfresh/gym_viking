@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gymviking/src/core/di/providers.dart';
 import 'package:gymviking/src/features/auth/application/providers.dart';
-import 'package:gymviking/src/features/auth/domain/auth_repository.dart';
 import 'package:gymviking/src/features/auth/domain/auth_user.dart';
 
 final authControllerProvider =
